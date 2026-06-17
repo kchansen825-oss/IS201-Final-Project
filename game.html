@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Guessing Game</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding-top: 50px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 10px;
+        }
+
+        input {
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Number Guessing Game</h1>
+
+    <p>Guess a number between 1 and 10</p>
+
+    <input type="number" id="guess">
+
+    <button onclick="checkGuess()">Guess</button>
+
+    <p id="result"></p>
+
+    <br><br>
+
+    <a href="scratch.html">Back to Scratch Page</a>
+
+    <script>
+        let secretNumber = Math.floor(Math.random() * 10) + 1;
+
+        function checkGuess() {
+
+            let guess =
+                document.getElementById("guess").value;
+
+            if (guess == secretNumber) {
+                document.getElementById("result").innerHTML =
+                    "Correct! You win!";
+            }
+
+            else if (guess < secretNumber) {
+                document.getElementById("result").innerHTML =
+                    "Too low!";
+            }
+
+            else {
+                document.getElementById("result").innerHTML =
+                    "Too high!";
+            }
+        }
+    </script>
+
+</body>
+</html>
